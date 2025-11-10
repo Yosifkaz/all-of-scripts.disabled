@@ -1,0 +1,11 @@
+class MWP6_Heavy_Mashine_Gun_Base : RifleBoltLock_Base
+{
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new FALRecoil(this);
+	}	
+};
+
+class MWP6_Heavy_Mashine_Gun_1 : MWP6_Heavy_Mashine_Gun_Base{};
+class MWP6_Heavy_Mashine_Gun_2 : MWP6_Heavy_Mashine_Gun_Base{};
+class MWP6_Heavy_Mashine_Gun_3 : MWP6_Heavy_Mashine_Gun_Base{};

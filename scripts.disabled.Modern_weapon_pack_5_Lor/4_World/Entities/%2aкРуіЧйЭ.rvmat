@@ -1,0 +1,73 @@
+const int BOOKTEXTS = 457123188;
+
+class Book_Base extends ItemBook
+{
+	
+	ref TStringArray lpgs;
+	ref TStringArray rpgs;
+	ref TStringArray lpgsclient;
+	ref TStringArray rpgsclient;
+	void Book_Base()
+	{
+		
+	        BookCount bk = GetBookConfig().BookObject(this.GetType());
+			if(bk.BookClassname != "")
+			{
+				lpgs = new TStringArray;
+				rpgs = new TStringArray;
+				lpgs.InsertAll(bk.LeftPages);
+                rpgs.InsertAll(bk.RightPages);				
+			}		
+	}
+	
+	void OpenBookNow(PlayerBase playerbook)
+	{		
+     Param3<ref TStringArray, ref TStringArray, PlayerBase> pagestext = new Param3<ref TStringArray, ref TStringArray, PlayerBase>(lpgs, rpgs, playerbook);
+     GetGame().RPCSingleParam(this, BOOKTEXTS, pagestext, true, NULL);			
+	}
+		
+	override void OnRPC(PlayerIdentity sender, int rpc_type, ParamsReadContext ctx)
+	{
+		super.OnRPC(sender, rpc_type, ctx);
+		switch(rpc_type)
+		{			
+			case BOOKTEXTS:
+			if(GetGame().IsClient())
+				{
+				  ref Param3<ref TStringArray, ref TStringArray, PlayerBase> m_text = new Param3<ref TStringArray, ref TStringArray, PlayerBase>(NULL, NULL, NULL); 
+				  ctx.Read(m_text);
+				  lpgsclient = new TStringArray;
+				  lpgsclient.InsertAll(m_text.param1);
+                  rpgsclient = new TStringArray;
+				  rpgsclient.InsertAll(m_text.param2);				  
+                  PluginOpenBookHud BookHud;
+	          	  Class.CastTo(BookHud, GetPlugin(PluginOpenBookHud));		
+		            if (BookHud && !BookHud.IsOpen())
+		            {					
+		            	BookHud.Open(lpgsclient, rpgsclient, m_text.param3);
+		            }
+				}
+			break;
+		}
+	}			
+	
+	ref TStringArray GetLPages()
+	{
+		return lpgs;
+	}
+	ref TStringArray GetRPages()
+	{
+		return rpgs;
+	}	
+	
+	override void SetActions()
+	{
+		super.SetActions();
+		
+		AddAction(ActionOpenBooksMeru);
+
+	}	
+}
+
+
+class Mwp5_book_BA extends Book_Base {};

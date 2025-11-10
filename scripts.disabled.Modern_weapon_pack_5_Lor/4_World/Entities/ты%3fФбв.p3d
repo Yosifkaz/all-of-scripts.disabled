@@ -1,0 +1,96 @@
+static ref BookConfig g_BookConfig = new BookConfig();
+static ref BookConfig GetBookConfig()
+{
+    if(!g_BookConfig) g_BookConfig = new BookConfig();
+    return g_BookConfig;
+}
+
+class BookConfig
+{
+    const static string cfgPathWay = "$profile:Modern_weapon_pack_5/Modern_weapon_pack_5_Lor.json";
+	const static string dirPathName = "$profile:\\Modern_weapon_pack_5";
+   
+   ref array<ref BookCount> BookCounts = new array<ref BookCount>; 
+
+    void BookConfig()
+    {
+		Print("[BookConfig] config found, loading...");
+        LoadBookCFG();
+    }
+    
+	
+	
+	// Функция загрузки конфигурации
+    private void LoadBookCFG()
+    {
+        if (FileExist(cfgPathWay))
+		{
+			JsonFileLoader<BookConfig>.JsonLoadFile(cfgPathWay, this);
+		}
+        else
+		{
+			CreateBookConfig();
+		}
+    }
+	
+
+	
+	// Функция сохранения конфигурации	
+    private void SaveBookCFG()
+    {
+        JsonFileLoader<BookConfig>.JsonSaveFile( cfgPathWay, this );
+    }
+
+	// Функция создания конфигурации
+    private void CreateBookConfig()
+    {
+        if (!FileExist(dirPathName))
+        {
+            Print("[BookConfig] '" + dirPathName + "' does not exist, creating...");
+            MakeDirectory(dirPathName);
+        }
+
+		
+		BookCounts.Insert(new BookCount("BookTheWarOfTheWorlds", {"1111111111", "2222222222222", "33333333333"}, {"1111111111", "2222222222222", "33333333333"}));
+		BookCounts.Insert(new BookCount("BookAroundTheWorldIn80Days", {"qqqqqq", "wwwwwwwwwwwwwwww", "eeeeeeeeeee  eeeeeeeee"}, {"1111111111", "2222222222222", "33333333333"}));		
+			
+		
+        SaveBookCFG();
+	}	
+	
+	BookCount BookObject(string type)
+	{
+		string objectType = type;
+		objectType.ToLower();
+		for (int i = 0; i < BookCounts.Count(); i++)
+		{
+			string toFind = BookCounts.Get(i).BookClassname;
+			toFind.ToLower();
+			if (objectType.Contains(toFind))
+			{
+				return BookCounts.Get(i);
+			}
+		}
+
+		return new BookCount();
+	}
+
+	
+}
+
+
+class BookCount {
+	
+  string BookClassname = "";
+  ref TStringArray LeftPages = {""};
+  ref TStringArray RightPages = {""};
+ 
+
+  void BookCount(string book = "", TStringArray lpage = NULL, TStringArray rpage = NULL) 
+  {
+	  BookClassname = book;
+	  LeftPages = lpage;	
+      RightPages = rpage;	  
+  }
+
+}

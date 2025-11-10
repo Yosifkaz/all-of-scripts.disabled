@@ -1,0 +1,32 @@
+modded class FirearmActionLoadBullet : FirearmActionBase
+{		
+	override void OnEndClient(ActionData action_data) 
+	{
+	    // super.OnEndClient( action_data );	
+		FT_mashinegun_1_Base MWP5_weapon_1 = FT_mashinegun_1_Base.Cast(action_data.m_MainItem); //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if (MWP5_weapon_1)
+		{
+             MWP5_weapon_1.CheckAmmoCount(); //запускаем проверку патронов на клиенте при разряжании оружия через R
+		}
+		
+		FT_Revolver_1_Base MWP5_weapon_2 = FT_Revolver_1_Base.Cast(action_data.m_MainItem); //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if (MWP5_weapon_2)
+		{
+             MWP5_weapon_2.CheckAmmoCount(); //запускаем проверку патронов на клиенте при разряжании оружия через R
+		}
+		
+		Mwp5_FT_rifle_1_Base MWP5_weapon_3 = Mwp5_FT_rifle_1_Base.Cast(action_data.m_MainItem); //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if (MWP5_weapon_3)
+		{
+             MWP5_weapon_3.CheckAmmoCount(); //запускаем проверку патронов на клиенте при разряжании оружия через R
+		}
+		
+		Mwp5_FT_Sniper_rifle_Base MWP5_weapon_4 = Mwp5_FT_Sniper_rifle_Base.Cast(action_data.m_MainItem); //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if (MWP5_weapon_4)
+		{
+             MWP5_weapon_4.CheckAmmoCount(); //запускаем проверку патронов на клиенте при разряжании оружия через R
+		}			
+	}	
+};
+
+

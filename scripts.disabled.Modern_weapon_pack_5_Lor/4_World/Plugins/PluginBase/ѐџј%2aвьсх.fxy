@@ -1,0 +1,41 @@
+class PluginOpenBookHud extends PluginBase
+{
+	ref BookHudMenu m_BookHudMenu;
+	
+	
+	bool IsOpen()
+	{
+		return m_BookHudMenu && m_BookHudMenu.m_active;
+	}
+	
+	void Open(TStringArray lpage, TStringArray rpage, PlayerBase booksplayer)
+	{
+	    PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+		if(player == booksplayer)
+		{
+		   if (IsOpen())
+		   {
+		   	Close();
+		   }
+		   
+		   if (GetGame().GetUIManager().GetMenu() != NULL)
+		   {
+		   	return;
+		   }
+		   
+		   m_BookHudMenu = new BookHudMenu;
+		   m_BookHudMenu.Init();
+		   m_BookHudMenu.PutText(lpage, rpage);
+		   GetGame().GetUIManager().ShowScriptedMenu( m_BookHudMenu, NULL );
+		}
+	}
+	
+
+	void Close()
+	{
+		if (m_BookHudMenu)
+		{
+			m_BookHudMenu.m_active = false;
+		}
+	}
+};

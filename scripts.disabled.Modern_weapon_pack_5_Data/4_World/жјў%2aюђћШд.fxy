@@ -1,0 +1,66 @@
+modded class ModItemRegisterCallbacks
+{
+	override void RegisterFireArms(DayZPlayerType pType, DayzPlayerItemBehaviorCfg pBehavior)
+	{
+		super.RegisterFireArms(pType, pBehavior);
+        // кузня
+		pType.AddItemInHandsProfileIK("Mwp5_BA_Shotgun_Base","dz/anims/workspaces/player/player_main/weapons/player_main_mp133.asi", pBehavior, "dz/anims/anm/player/ik/weapons/mp133.anm","dz/anims/anm/player/reloads/MP133/w_mp133_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_BA_rifle_1_Base","dz/anims/workspaces/player/player_main/weapons/player_main_fnfal.asi",pBehavior, "dz/anims/anm/player/ik/weapons/fn_fal.anm","dz/anims/anm/player/reloads/FNFal/w_FNFal_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_BA_sniper_rifle_Base","dz/anims/workspaces/player/player_main/weapons/player_main_famas.asi", pBehavior, "dz/anims/anm/player/ik/weapons/famas.anm", "dz/anims/anm/player/reloads/famas/w_famas_states.anm");
+		pType.AddItemInHandsProfileIK("mwp5_BA_mashinegun_1_Base","dz/anims/workspaces/player/player_main/weapons/player_main_fnfal.asi",pBehavior, "dz/anims/anm/player/ik/weapons/fn_fal.anm","dz/anims/anm/player/reloads/FNFal/w_FNFal_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_BA_sniper_rifle_2_Base", "dz/anims/workspaces/player/player_main/weapons/player_main_svd.asi", pBehavior, "dz/anims/anm/player/ik/weapons/svd.anm","dz/anims/anm/player/reloads/SVD/w_SVD_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_BA_rocketlauncher_Base", "dz/anims/workspaces/player/player_main/weapons/player_main_aug.asi", pBehavior, "dz/anims/anm/player/ik/weapons/aug.anm", "dz/anims/anm/player/reloads/aug/w_aug_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_BA_Rifle_2_Base","dz/anims/workspaces/player/player_main/weapons/player_main_famas.asi", pBehavior, "dz/anims/anm/player/ik/weapons/famas.anm", "dz/anims/anm/player/reloads/famas/w_famas_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_BA_shotgun_2_Base", "dz/anims/workspaces/player/player_main/weapons/player_main_Saiga.asi", pBehavior, "dz/anims/anm/player/ik/weapons/Saiga.anm", "dz/anims/anm/player/reloads/Saiga/w_Saiga_states.anm");
+		pType.AddItemInHandsProfileIK("Mwp5_Elite_Mashine_gun_Base","dz/anims/workspaces/player/player_main/weapons/player_main_ak101.asi",pBehavior, "dz/anims/anm/player/ik/weapons/ak101.anm", "dz/anims/anm/player/reloads/AK101/w_AK101_states.anm");
+	    // затерянные технологии
+		pType.AddItemInHandsProfileIK("FT_mashinegun_1_Base","dz/anims/workspaces/player/player_main/weapons/player_main_fnfal.asi",pBehavior, "dz/anims/anm/player/ik/weapons/fn_fal.anm","dz/anims/anm/player/reloads/FNFal/w_FNFal_states.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_FT_rifle_1_Base","dz/anims/workspaces/player/player_main/weapons/player_main_famas.asi", pBehavior, "dz/anims/anm/player/ik/weapons/famas.anm", "dz/anims/anm/player/reloads/famas/w_famas_states.anm");
+	    pType.AddItemInHandsProfileIK("mwp5_FT_shotgun_1_Base","dz/anims/workspaces/player/player_main/weapons/player_main_mp133.asi", pBehavior, "dz/anims/anm/player/ik/weapons/mp133.anm","dz/anims/anm/player/reloads/MP133/w_mp133_states.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_FT_Sniper_rifle_Base", "dz/anims/workspaces/player/player_main/weapons/player_main_svd.asi", pBehavior, "dz/anims/anm/player/ik/weapons/svd.anm","dz/anims/anm/player/reloads/SVD/w_SVD_states.anm");
+	};
+	
+	override void RegisterOneHanded(DayZPlayerType pType, DayzPlayerItemBehaviorCfg pBehavior)
+	{
+		super.RegisterOneHanded(pType, pBehavior);
+		 // кузня
+		pType.AddItemInHandsProfileIK("Mwp5_BA_Rifle_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_BA_Sniper_Rifle_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_BA_Revolver_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+		pType.AddItemInHandsProfileIK("Mwp5_BA_Mashinegun_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_BA_Sniper_Rifle_2_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_BA_GrenadeLauncher_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_BA_Rifle_2_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_BA_Shotgun_2_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+		pType.AddItemInHandsProfileIK("Mwp5_Elite_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    // затерянные технологии
+		pType.AddItemInHandsProfileIK("Mwp5_FT_Mashinegun_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_FT_revolver_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_FT_rifle_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+	    pType.AddItemInHandsProfileIK("Mwp5_FT_sniper_rifle_1_Magazine",      "dz/anims/workspaces/player/player_main/props/player_main_STANAG_mag.asi", pBehavior, "dz/anims/anm/player/ik/attachments/magazines/magazine_stanag30.anm");
+		 // патроны
+		pType.AddItemInHandsProfileIK("Ammo_mwp5_89915", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm"); 
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_3012", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_22gal", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_5520", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_9530", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_550", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp5_FT_mashinegun", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm"); 
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_FT_revolver", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_FT_rifle", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_FT_shotgun", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	    pType.AddItemInHandsProfileIK("Ammo_mwp5_FT_sniper_rifle", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp5_Elite", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+	
+	};
+	
+	override void RegisterPistol(DayZPlayerType pType, DayzPlayerItemBehaviorCfg pBehavior)
+	{
+		super.RegisterPistol(pType, pBehavior);
+         // кузня
+		pType.AddItemInHandsProfileIK("mwp5_BA_Revolver_Base",         "dz/anims/workspaces/player/player_main/weapons/player_main_fnp45.asi", pBehavior, "dz/anims/anm/player/ik/weapons/fnp45.anm", "dz/anims/anm/player/reloads/FNP45/w_fnp45_states.anm");
+	     // затерянные технологии
+	    pType.AddItemInHandsProfileIK("FT_Revolver_1_Base",         "dz/anims/workspaces/player/player_main/weapons/player_main_fnp45.asi", pBehavior, "dz/anims/anm/player/ik/weapons/fnp45.anm", "dz/anims/anm/player/reloads/FNP45/w_fnp45_states.anm");
+	};
+	
+};

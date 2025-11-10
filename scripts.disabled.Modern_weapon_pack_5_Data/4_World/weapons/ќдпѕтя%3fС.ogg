@@ -1,0 +1,121 @@
+class mwp5_BA_mashinegun_1_Base : RifleBoltLock_Base
+{
+	int angleRoot = 0; 
+	
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new FALRecoil(this);
+	}
+	
+	override void EEInit()
+	{
+		super.EEInit();
+		
+		GetGame().GetCallQueue( CALL_CATEGORY_GAMEPLAY ).Call( AssembleGun );
+	}
+	
+	override void AssembleGun()
+	{
+		if ( !FindAttachmentBySlotName("mwp5_BA_mashinegun_baraban"))
+		{
+			GetInventory().CreateAttachment("mwp5_BA_mashinegun_baraban");
+		}
+		ForceSyncSelectionState();
+	}
+
+	override void EEFired(int muzzleType, int mode, string ammoType)
+    {
+		//SetAnimationPhase("rotate_win",1);
+		super.EEFired(muzzleType, mode, ammoType);
+		angleRoot = ++angleRoot % 5;
+		//SE_Min_Barrels barrels = FindAttachmentBySlotName("mwp5_BA_mashinegun_baraban")
+		UpdateVisualState();
+    };
+	
+/* 	override void OnFire(int muzzle_index)
+	{
+		super.OnFire(muzzle_index);
+		mwp5_BA_mashinegun_baraban barrels = mwp5_BA_mashinegun_baraban.Cast(this.GetAttachmentByType(mwp5_BA_mashinegun_baraban));
+		if (barrels)
+		{
+			playAnim();
+		}
+	} */
+	
+	protected void UpdateVisualState ()
+	{
+		//mwp5_BA_mashinegun_baraban barrels = FindAttachmentBySlotName("MiniganBarrels")
+		mwp5_BA_mashinegun_baraban barrels = mwp5_BA_mashinegun_baraban.Cast(this.GetAttachmentByType(mwp5_BA_mashinegun_baraban));
+		if (barrels)
+		{
+			float anim_phase = barrels.GetAnimationPhase("mwp5_BA_mashinegun_baraban_rotates");
+		};
+		if (barrels && angleRoot != 0 )
+		{
+			barrels.SetAnimationPhase("mwp5_BA_mashinegun_baraban_rotates", angleRoot );
+		}
+		else if (barrels && angleRoot == 0 )
+		{
+			barrels.SetAnimationPhaseNow("mwp5_BA_mashinegun_baraban_rotates", 0 );
+		}
+	};
+	
+	override void OnVariablesSynchronized()
+    {
+        super.OnVariablesSynchronized();
+
+        UpdateVisualState();
+    };
+
+	override bool CanReleaseAttachment( EntityAI attachment )
+	{
+		if( attachment && attachment.GetInventory() && GetInventory() )
+		{
+			return !(attachment.IsKindOf("mwp5_BA_mashinegun_baraban"));
+		}
+		return super.CanReleaseAttachment( attachment );
+	};
+	
+};
+
+class Mwp5_BA_Mashinegun_1 : mwp5_BA_mashinegun_1_Base 
+{
+	Particle m_AccessParticle;
+	vector m_AccessParticleLocalPos = Vector(0, 0, 0);
+	
+	override void StartParticle()   
+    {		
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+		   PlayerBase player = PlayerBase.Cast(GetHierarchyRootPlayer());
+		   if(player)
+		   {
+              if ( m_AccessParticle )
+		      {			
+		      m_AccessParticle.Stop();
+		      }
+		      if(player.IsCanMakeWeaponFire())
+		      {
+		       m_AccessParticle = ParticleManager.GetInstance().PlayOnObject(ParticleList.autorization_YES, this, m_AccessParticleLocalPos); // заменить на партикл доступа
+		      }
+		      else
+			  {
+			   m_AccessParticle = ParticleManager.GetInstance().PlayOnObject(ParticleList.autorization_no, this, m_AccessParticleLocalPos);  //заменить на партикл запрета
+			  }
+		   }
+		}	
+    }
+	
+	override void StopParticle()   
+    {
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+           if ( m_AccessParticle )
+		   {			
+		   m_AccessParticle.Stop();
+		   }
+		}	
+    }
+	
+};
+class mwp5_BA_mashinegun_baraban extends DummyItem {};

@@ -1,0 +1,9 @@
+class mwp6_sniper_rifle_Base : RifleBoltLock_Base
+{
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new SvdRecoil(this);
+	}
+};
+
+class MWP6_Sniper_Rifle : mwp6_sniper_rifle_Base{};

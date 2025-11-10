@@ -1,0 +1,215 @@
+class BookHudMenu extends UIScriptedMenu
+{
+	bool m_active = false;
+	int number;
+	
+	ref RichTextWidget m_booktext1;
+	ref RichTextWidget m_booktext2;
+	ref ButtonWidget m_previouspage;
+	ref ButtonWidget m_nextpage;
+	ref ImageWidget m_Picture1;
+	ref ImageWidget m_Picture2;
+	
+	ref TStringArray LPages;
+	ref TStringArray RPages;
+	int pagescounts;
+	
+	void BookHudMenu()
+	{				
+	}	
+	
+	void ~BookHudMenu()
+	{
+		PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+		player.GetInputController().SetDisabled(false);
+	}
+
+    override Widget Init()
+    {
+		layoutRoot = GetGame().GetWorkspace().CreateWidgets( "Modern_weapon_pack_5_Lor/scripts/layouts/BookHud.layout" );	
+
+	    m_booktext1 = RichTextWidget.Cast( layoutRoot.FindAnyWidget( "booktext1" ) );
+		m_booktext2 = RichTextWidget.Cast( layoutRoot.FindAnyWidget( "booktext2" ) );
+		m_previouspage = ButtonWidget.Cast( layoutRoot.FindAnyWidget( "previouspage" ) );
+		m_nextpage = ButtonWidget.Cast( layoutRoot.FindAnyWidget( "nextpage" ) );
+		m_Picture1 = ImageWidget.Cast( layoutRoot.FindAnyWidget( "ImgBook1" ) );
+		m_Picture2 = ImageWidget.Cast( layoutRoot.FindAnyWidget( "ImgBook2" ) );
+		number = 0;
+		
+        m_booktext1.Show(false);
+        m_Picture1.Show(false);	
+        m_booktext2.Show(false);
+        m_Picture2.Show(false);		
+		
+		m_active = true;		
+        return layoutRoot;
+    }	
+
+	override void Update(float timeslice)
+	{
+		super.Update(timeslice);
+		
+		m_previouspage.Enable(true);
+		m_nextpage.Enable(true);
+		
+		if (!m_active)
+		{
+			GetGame().GetUIManager().Back();
+		}
+	}
+	
+	void PutText(TStringArray LPage, TStringArray RPage)
+	{
+		LPages = new TStringArray;
+		LPages.InsertAll(LPage);	
+        RPages = new TStringArray;
+		RPages.InsertAll(RPage);			
+        pagescounts = LPages.Count();
+		GetGame().GetCallQueue( CALL_CATEGORY_GAMEPLAY ).CallLater(RefreshText, 100, false);
+        
+	}
+	void RefreshText()
+	{
+		           string page1 = LPages.Get(number);
+				   string page2 = RPages.Get(number);
+				   if(page1.Contains(".edds"))
+				   {
+					 m_booktext1.Show(false);
+                     m_Picture1.Show(true);				 
+					 m_Picture1.LoadImageFile(number, page1);
+					 m_Picture1.SetImage(number);
+				   }
+				   else
+				   {
+					 m_Picture1.Show(false);
+                     m_booktext1.Show(true);  
+					 m_booktext1.SetText(LPages.Get(number));	
+				   }
+				   if(page2.Contains(".edds"))
+				   {
+					 m_booktext2.Show(false);
+                     m_Picture2.Show(true);				 
+					 m_Picture2.LoadImageFile(number, page2);
+					 m_Picture2.SetImage(number);
+				   }
+				   else
+				   {
+					 m_Picture2.Show(false);
+                     m_booktext2.Show(true);  
+					 m_booktext2.SetText(RPages.Get(number));	
+				   }	
+	}
+	
+	
+	
+	override bool OnClick(Widget w, int x, int y, int button) 
+	{
+		super.OnClick(w, x, y, button);
+		
+	
+		if (button == MouseState.LEFT)
+		{
+			
+			if (w == m_nextpage)
+			{
+				if(number < (pagescounts - 1))
+				{
+				   ++number;
+				   string page1 = LPages.Get(number);
+				   string page2 = RPages.Get(number);
+				   if(page1.Contains(".edds"))
+				   {
+					 m_booktext1.Show(false);
+                     m_Picture1.Show(true);				 
+					 m_Picture1.LoadImageFile(number, page1);
+					 m_Picture1.SetImage(number);
+				   }
+				   else
+				   {
+					 m_Picture1.Show(false);
+                     m_booktext1.Show(true);  
+					 m_booktext1.SetText(LPages.Get(number));	
+				   }
+				   if(page2.Contains(".edds"))
+				   {
+					 m_booktext2.Show(false);
+                     m_Picture2.Show(true);				 
+					 m_Picture2.LoadImageFile(number, page2);
+					 m_Picture2.SetImage(number);
+				   }
+				   else
+				   {
+					 m_Picture2.Show(false);
+                     m_booktext2.Show(true);  
+					 m_booktext2.SetText(RPages.Get(number));	
+				   }
+                   
+				}
+				   return true;	
+			}
+			
+			if (w == m_previouspage)
+			{
+				if(number > 0)
+				{
+                   --number;
+		           page1 = LPages.Get(number);
+				   page2 = RPages.Get(number);
+				   if(page1.Contains(".edds"))
+				   {
+					 m_booktext1.Show(false);
+                     m_Picture1.Show(true);				 
+					 m_Picture1.LoadImageFile(number, page1);
+					 m_Picture1.SetImage(number);
+				   }
+				   else
+				   {
+					 m_Picture1.Show(false);
+                     m_booktext1.Show(true);  
+					 m_booktext1.SetText(LPages.Get(number));	
+				   }
+				   if(page2.Contains(".edds"))
+				   {
+					 m_booktext2.Show(false);
+                     m_Picture2.Show(true);				 
+					 m_Picture2.LoadImageFile(number, page2);
+					 m_Picture2.SetImage(number);
+				   }
+				   else
+				   {
+					 m_Picture2.Show(false);
+                     m_booktext2.Show(true);  
+					 m_booktext2.SetText(RPages.Get(number));	
+				   }
+				}
+				   return true;				
+			}			
+		}		
+		return false;
+	}
+
+	override void OnShow()
+	{
+		super.OnShow();
+
+		PPEffects.SetBlurMenu(0.5);
+		GetGame().GetInput().ChangeGameFocus(1);
+		SetFocus( layoutRoot );		
+		PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+		player.GetInputController().SetDisabled(true);
+		player.GetActionManager().EnableActions(false);
+	}
+
+	override void OnHide()
+	{
+		super.OnHide();
+
+		PPEffects.SetBlurMenu(0);
+		GetGame().GetInput().ResetGameFocus();		
+		PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+		player.GetInputController().SetDisabled(false);
+		player.GetActionManager().EnableActions(true);
+		
+		Close();
+	}
+}

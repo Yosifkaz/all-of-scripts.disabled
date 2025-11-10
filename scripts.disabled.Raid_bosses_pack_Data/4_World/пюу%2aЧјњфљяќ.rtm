@@ -1,0 +1,656 @@
+class Earth_boss extends ZombieMaleBase
+{	
+    protected float m_Scale = 2.0;
+
+    void Earth_boss()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+    }
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+	override bool FightLogic(int pCurrentCommandID, DayZInfectedInputController pInputController, float pDt)
+	{
+		if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_MOVE )
+		{
+			// we attack only in chase & fight state
+			int mindState = pInputController.GetMindState();
+			if( mindState == DayZInfectedConstants.MINDSTATE_CHASE )
+			{
+				return ChaseAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+			else if( mindState == DayZInfectedConstants.MINDSTATE_FIGHT )
+			{
+				return FightAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+		}
+		else if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_ATTACK )
+		{
+			DayZInfectedCommandAttack attackCommand = GetCommand_Attack();
+			if( attackCommand && attackCommand.WasHit() )
+			{
+				if( m_ActualTarget != NULL )
+				{
+					if (m_ActualTarget.GetMeleeTargetType() == EMeleeTargetType.NONALIGNABLE )
+					{
+						return false;
+					}
+					bool playerInBlockStance = false;
+					vector targetPos = m_ActualTarget.GetPosition();
+					vector hitPosWS = targetPos;
+
+					PlayerBase playerTarget = PlayerBase.Cast(m_ActualTarget);
+					if( playerTarget )
+					{
+						playerInBlockStance = playerTarget.GetMeleeFightLogic() && playerTarget.GetMeleeFightLogic().IsInBlock();
+					}
+
+					if( vector.DistanceSq(targetPos, this.GetPosition()) <= m_ActualAttackType.m_Distance * m_ActualAttackType.m_Distance )
+					{
+						//! player is in block stance
+						if( playerInBlockStance )
+						{
+							//! infected is playing heavy attack - decrease the dmg to light
+							if( m_ActualAttackType.m_IsHeavy != 0 )
+							{
+								hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+								DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(), "Raid_bosses_ammo", hitPosWS);
+							}
+							else
+							{
+								//! infected is playing light attack - do not send damage, play animation instead
+								if( GetGame().IsServer() )
+								{
+									hitPosWS = m_ActualTarget.GetDefaultHitPosition(); //! override hit pos by pos defined in type
+									m_ActualTarget.EEHitBy(null, 0, this, -1, m_ActualTarget.GetDefaultHitComponent(), "Raid_bosses_ammo", hitPosWS, 1.0);
+								}
+							}
+						}
+						else
+						{
+							hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+							DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(),  "Raid_bosses_ammo", hitPosWS);
+						}
+					}
+				}
+			}
+			
+			return true;
+		}
+				
+		return false;
+	}
+	
+	override bool EvaluateDamageHitAnimation(EntityAI pSource, string pComponent, string pAmmoType, out bool pHeavyHit, out int pAnimType, out float pAnimHitDir)
+	{
+		return false;
+	}
+	
+};
+
+class Earth_minion_1 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+};
+
+class Earth_minion_2 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }	
+};
+
+/////////////////////////////////
+
+class Fear_boss extends ZombieMaleBase
+{	
+    protected float m_Scale = 2.0;
+
+    void Fear_boss()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	}
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+	override bool FightLogic(int pCurrentCommandID, DayZInfectedInputController pInputController, float pDt)
+	{
+		if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_MOVE )
+		{
+			// we attack only in chase & fight state
+			int mindState = pInputController.GetMindState();
+			if( mindState == DayZInfectedConstants.MINDSTATE_CHASE )
+			{
+				return ChaseAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+			else if( mindState == DayZInfectedConstants.MINDSTATE_FIGHT )
+			{
+				return FightAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+		}
+		else if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_ATTACK )
+		{
+			DayZInfectedCommandAttack attackCommand = GetCommand_Attack();
+			if( attackCommand && attackCommand.WasHit() )
+			{
+				if( m_ActualTarget != NULL )
+				{
+					if (m_ActualTarget.GetMeleeTargetType() == EMeleeTargetType.NONALIGNABLE )
+					{
+						return false;
+					}
+					bool playerInBlockStance = false;
+					vector targetPos = m_ActualTarget.GetPosition();
+					vector hitPosWS = targetPos;
+
+					PlayerBase playerTarget = PlayerBase.Cast(m_ActualTarget);
+					if( playerTarget )
+					{
+						playerInBlockStance = playerTarget.GetMeleeFightLogic() && playerTarget.GetMeleeFightLogic().IsInBlock();
+					}
+
+					if( vector.DistanceSq(targetPos, this.GetPosition()) <= m_ActualAttackType.m_Distance * m_ActualAttackType.m_Distance )
+					{
+						//! player is in block stance
+						if( playerInBlockStance )
+						{
+							//! infected is playing heavy attack - decrease the dmg to light
+							if( m_ActualAttackType.m_IsHeavy != 0 )
+							{
+								hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+								DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(), "Raid_bosses_ammo", hitPosWS);
+							}
+							else
+							{
+								//! infected is playing light attack - do not send damage, play animation instead
+								if( GetGame().IsServer() )
+								{
+									hitPosWS = m_ActualTarget.GetDefaultHitPosition(); //! override hit pos by pos defined in type
+									m_ActualTarget.EEHitBy(null, 0, this, -1, m_ActualTarget.GetDefaultHitComponent(), "Raid_bosses_ammo", hitPosWS, 1.0);
+								}
+							}
+						}
+						else
+						{
+							hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+							DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(),  "Raid_bosses_ammo", hitPosWS);
+						}
+					}
+				}
+			}
+			
+			return true;
+		}
+				
+		return false;
+	}
+	
+	override bool EvaluateDamageHitAnimation(EntityAI pSource, string pComponent, string pAmmoType, out bool pHeavyHit, out int pAnimType, out float pAnimHitDir)
+	{
+		return false;
+	}
+	
+};
+
+class Fear_minion_1 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+};
+
+class Fear_minion_2 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+};
+
+class Fear_minion_3 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+};
+
+class Fear_minion_4 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }	
+};
+/////////////////////////////////
+
+class Fire_boss extends ZombieMaleBase
+{	
+    protected float m_Scale = 2.0;
+
+    void Fire_boss()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	}
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+	override bool FightLogic(int pCurrentCommandID, DayZInfectedInputController pInputController, float pDt)
+	{
+		if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_MOVE )
+		{
+			// we attack only in chase & fight state
+			int mindState = pInputController.GetMindState();
+			if( mindState == DayZInfectedConstants.MINDSTATE_CHASE )
+			{
+				return ChaseAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+			else if( mindState == DayZInfectedConstants.MINDSTATE_FIGHT )
+			{
+				return FightAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+		}
+		else if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_ATTACK )
+		{
+			DayZInfectedCommandAttack attackCommand = GetCommand_Attack();
+			if( attackCommand && attackCommand.WasHit() )
+			{
+				if( m_ActualTarget != NULL )
+				{
+					if (m_ActualTarget.GetMeleeTargetType() == EMeleeTargetType.NONALIGNABLE )
+					{
+						return false;
+					}
+					bool playerInBlockStance = false;
+					vector targetPos = m_ActualTarget.GetPosition();
+					vector hitPosWS = targetPos;
+
+					PlayerBase playerTarget = PlayerBase.Cast(m_ActualTarget);
+					if( playerTarget )
+					{
+						playerInBlockStance = playerTarget.GetMeleeFightLogic() && playerTarget.GetMeleeFightLogic().IsInBlock();
+					}
+
+					if( vector.DistanceSq(targetPos, this.GetPosition()) <= m_ActualAttackType.m_Distance * m_ActualAttackType.m_Distance )
+					{
+						//! player is in block stance
+						if( playerInBlockStance )
+						{
+							//! infected is playing heavy attack - decrease the dmg to light
+							if( m_ActualAttackType.m_IsHeavy != 0 )
+							{
+								hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+								DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(), "Raid_bosses_ammo", hitPosWS);
+							}
+							else
+							{
+								//! infected is playing light attack - do not send damage, play animation instead
+								if( GetGame().IsServer() )
+								{
+									hitPosWS = m_ActualTarget.GetDefaultHitPosition(); //! override hit pos by pos defined in type
+									m_ActualTarget.EEHitBy(null, 0, this, -1, m_ActualTarget.GetDefaultHitComponent(), "Raid_bosses_ammo", hitPosWS, 1.0);
+								}
+							}
+						}
+						else
+						{
+							hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+							DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(),  "Raid_bosses_ammo", hitPosWS);
+						}
+					}
+				}
+			}
+			
+			return true;
+		}
+				
+		return false;
+	}
+	
+	override bool EvaluateDamageHitAnimation(EntityAI pSource, string pComponent, string pAmmoType, out bool pHeavyHit, out int pAnimType, out float pAnimHitDir)
+	{
+		return false;
+	}
+	
+};
+
+class Fire_minion extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+};
+
+/////////////////////////////////
+
+class Water_boss extends ZombieMaleBase
+{	
+    protected float m_Scale = 2.0;
+
+    void Water_boss()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	}
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+	override bool FightLogic(int pCurrentCommandID, DayZInfectedInputController pInputController, float pDt)
+	{
+		if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_MOVE )
+		{
+			// we attack only in chase & fight state
+			int mindState = pInputController.GetMindState();
+			if( mindState == DayZInfectedConstants.MINDSTATE_CHASE )
+			{
+				return ChaseAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+			else if( mindState == DayZInfectedConstants.MINDSTATE_FIGHT )
+			{
+				return FightAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+		}
+		else if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_ATTACK )
+		{
+			DayZInfectedCommandAttack attackCommand = GetCommand_Attack();
+			if( attackCommand && attackCommand.WasHit() )
+			{
+				if( m_ActualTarget != NULL )
+				{
+					if (m_ActualTarget.GetMeleeTargetType() == EMeleeTargetType.NONALIGNABLE )
+					{
+						return false;
+					}
+					bool playerInBlockStance = false;
+					vector targetPos = m_ActualTarget.GetPosition();
+					vector hitPosWS = targetPos;
+
+					PlayerBase playerTarget = PlayerBase.Cast(m_ActualTarget);
+					if( playerTarget )
+					{
+						playerInBlockStance = playerTarget.GetMeleeFightLogic() && playerTarget.GetMeleeFightLogic().IsInBlock();
+					}
+
+					if( vector.DistanceSq(targetPos, this.GetPosition()) <= m_ActualAttackType.m_Distance * m_ActualAttackType.m_Distance )
+					{
+						//! player is in block stance
+						if( playerInBlockStance )
+						{
+							//! infected is playing heavy attack - decrease the dmg to light
+							if( m_ActualAttackType.m_IsHeavy != 0 )
+							{
+								hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+								DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(), "Raid_bosses_ammo", hitPosWS);
+							}
+							else
+							{
+								//! infected is playing light attack - do not send damage, play animation instead
+								if( GetGame().IsServer() )
+								{
+									hitPosWS = m_ActualTarget.GetDefaultHitPosition(); //! override hit pos by pos defined in type
+									m_ActualTarget.EEHitBy(null, 0, this, -1, m_ActualTarget.GetDefaultHitComponent(), "Raid_bosses_ammo", hitPosWS, 1.0);
+								}
+							}
+						}
+						else
+						{
+							hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+							DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(),  "Raid_bosses_ammo", hitPosWS);
+						}
+					}
+				}
+			}
+			
+			return true;
+		}
+				
+		return false;
+	}
+	
+	override bool EvaluateDamageHitAnimation(EntityAI pSource, string pComponent, string pAmmoType, out bool pHeavyHit, out int pAnimType, out float pAnimHitDir)
+	{
+		return false;
+	}
+	
+};
+
+class Water_minion_1 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+};
+
+class Water_minion_2 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+};
+
+
+class Water_minion_3 extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+};
+///////////////////////////////////////////////////
+
+class Quinn_boss extends ZombieMaleBase
+{	
+    protected float m_Scale = 2.0;
+
+    void Quinn_boss()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	}
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+	
+	override bool FightLogic(int pCurrentCommandID, DayZInfectedInputController pInputController, float pDt)
+	{
+		if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_MOVE )
+		{
+			// we attack only in chase & fight state
+			int mindState = pInputController.GetMindState();
+			if( mindState == DayZInfectedConstants.MINDSTATE_CHASE )
+			{
+				return ChaseAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+			else if( mindState == DayZInfectedConstants.MINDSTATE_FIGHT )
+			{
+				return FightAttackLogic(pCurrentCommandID, pInputController, pDt);
+			}
+		}
+		else if( pCurrentCommandID == DayZInfectedConstants.COMMANDID_ATTACK )
+		{
+			DayZInfectedCommandAttack attackCommand = GetCommand_Attack();
+			if( attackCommand && attackCommand.WasHit() )
+			{
+				if( m_ActualTarget != NULL )
+				{
+					if (m_ActualTarget.GetMeleeTargetType() == EMeleeTargetType.NONALIGNABLE )
+					{
+						return false;
+					}
+					bool playerInBlockStance = false;
+					vector targetPos = m_ActualTarget.GetPosition();
+					vector hitPosWS = targetPos;
+
+					PlayerBase playerTarget = PlayerBase.Cast(m_ActualTarget);
+					if( playerTarget )
+					{
+						playerInBlockStance = playerTarget.GetMeleeFightLogic() && playerTarget.GetMeleeFightLogic().IsInBlock();
+					}
+
+					if( vector.DistanceSq(targetPos, this.GetPosition()) <= m_ActualAttackType.m_Distance * m_ActualAttackType.m_Distance )
+					{
+						//! player is in block stance
+						if( playerInBlockStance )
+						{
+							//! infected is playing heavy attack - decrease the dmg to light
+							if( m_ActualAttackType.m_IsHeavy != 0 )
+							{
+								hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+								DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(), "Raid_bosses_ammo", hitPosWS);
+							}
+							else
+							{
+								//! infected is playing light attack - do not send damage, play animation instead
+								if( GetGame().IsServer() )
+								{
+									hitPosWS = m_ActualTarget.GetDefaultHitPosition(); //! override hit pos by pos defined in type
+									m_ActualTarget.EEHitBy(null, 0, this, -1, m_ActualTarget.GetDefaultHitComponent(), "Raid_bosses_ammo", hitPosWS, 1.0);
+								}
+							}
+						}
+						else
+						{
+							hitPosWS = m_ActualTarget.ModelToWorld(m_ActualTarget.GetDefaultHitPosition()); //! override hit pos by pos defined in type
+							DamageSystem.CloseCombatDamageName(this, m_ActualTarget, m_ActualTarget.GetHitComponentForAI(),  "Raid_bosses_ammo", hitPosWS);
+						}
+					}
+				}
+			}
+			
+			return true;
+		}
+				
+		return false;
+	}
+	
+	override bool EvaluateDamageHitAnimation(EntityAI pSource, string pComponent, string pAmmoType, out bool pHeavyHit, out int pAnimType, out float pAnimHitDir)
+	{
+		return false;
+	}
+	
+};
+
+class Quinn_minion extends ZombieMaleBase
+{
+	override bool CanBeSkinned()
+    {
+        return true;
+    }
+};

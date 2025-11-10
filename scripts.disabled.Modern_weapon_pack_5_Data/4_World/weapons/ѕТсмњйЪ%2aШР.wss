@@ -1,0 +1,81 @@
+class mwp5_BA_rocketlauncher_Base : RifleBoltFree_Base
+{
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new AUGRecoil(this);
+	}
+	
+	//Debug menu Spawn Ground Special
+	override void OnDebugSpawn()
+	{
+		EntityAI entity;
+		if ( Class.CastTo(entity, this) )
+		{
+			entity.SpawnEntityOnGroundPos("Mwp5_BA_GrenadeLauncher_1_Magazine", entity.GetPosition());
+		}
+	}
+	
+	override int GetWeaponSpecificCommand(int weaponAction ,int subCommand)
+	{
+		if ( weaponAction == WeaponActions.RELOAD)
+		{
+			switch (subCommand)
+			{
+				case WeaponActionReloadTypes.RELOADRIFLE_MAGAZINE_BULLET:
+					return WeaponActionReloadTypes.RELOADSRIFLE_MAGAZINE_BULLET;
+				
+				case WeaponActionReloadTypes.RELOADRIFLE_NOMAGAZINE_BULLET:
+					return WeaponActionReloadTypes.RELOADSRIFLE_NOMAGAZINE_BULLET;
+				
+				case WeaponActionReloadTypes.RELOADRIFLE_MAGAZINE_NOBULLET:
+					return WeaponActionReloadTypes.RELOADSRIFLE_MAGAZINE_NOBULLET;
+				
+				case WeaponActionReloadTypes.RELOADRIFLE_NOMAGAZINE_NOBULLET:
+					return WeaponActionReloadTypes.RELOADSRIFLE_NOMAGAZINE_NOBULLET;
+				
+				default:
+					return subCommand;
+			}
+		
+		}
+		return subCommand;
+	}
+
+    Particle m_AccessParticle;
+	vector m_AccessParticleLocalPos = Vector(0.050, 0.200, 0);
+	
+	override void StartParticle()   
+    {		
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+		   PlayerBase player = PlayerBase.Cast(GetHierarchyRootPlayer());
+		   if(player)
+		   {
+              if ( m_AccessParticle )
+		      {			
+		      m_AccessParticle.Stop();
+		      }
+		      if(player.IsCanMakeWeaponFire())
+		      {
+		       m_AccessParticle = ParticleManager.GetInstance().PlayOnObject(ParticleList.autorization_rl_YES, this, m_AccessParticleLocalPos); // заменить на партикл доступа
+		      }
+		      else
+			  {
+			   m_AccessParticle = ParticleManager.GetInstance().PlayOnObject(ParticleList.autorization_rl_no, this, m_AccessParticleLocalPos);  //заменить на партикл запрета
+			  }
+		   }
+		}	
+    }
+	
+	override void StopParticle()   
+    {
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+           if ( m_AccessParticle )
+		   {			
+		   m_AccessParticle.Stop();
+		   }
+		}	
+    }	
+};
+class Mwp5_BA_Rocketlauncher : mwp5_BA_rocketlauncher_Base {};

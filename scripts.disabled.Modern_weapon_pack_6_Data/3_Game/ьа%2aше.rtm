@@ -1,0 +1,9 @@
+modded class ParticleList
+{
+	static const int mwp6pulshot = RegisterParticle( "Modern_weapon_pack_6_Data/particles/" , "mwp6pulshot");
+	static const int d4star2mwp6 = RegisterParticle( "Modern_weapon_pack_6_Data/particles/" , "d4star2mwp6");
+	static const int mwp6_avtomat_1_shot = RegisterParticle( "Modern_weapon_pack_6_Data/particles/" , "mwp6_avtomat_1_shot");
+	static const int mwp64dstaravtomat = RegisterParticle( "Modern_weapon_pack_6_Data/particles/" , "mwp64dstaravtomat");
+	static const int mwp6lmgsboku = RegisterParticle( "Modern_weapon_pack_6_Data/particles/" , "mwp6lmgsboku");
+	static const int mwp6explosionparticle = RegisterParticle( "Modern_weapon_pack_6_Data/particles/" , "mwp6explosionparticle");
+}

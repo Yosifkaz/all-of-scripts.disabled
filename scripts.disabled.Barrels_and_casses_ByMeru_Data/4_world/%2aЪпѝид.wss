@@ -1,0 +1,113 @@
+class Heavenly_case_Ammo: Container_Base {};
+class Heavenly_case: Container_Base {};
+class Heavenly_Furnace: Container_Base {};
+class Heavenly_Labs: Container_Base
+{
+	
+	override bool CanPutInCargo( EntityAI parent )
+    {
+        return false;
+    }
+
+    override bool CanPutIntoHands( EntityAI player )
+    {
+        return false;
+    }
+
+    override bool CanPutAsAttachment( EntityAI parent )
+    {
+        return false;
+    }
+};
+
+
+modded class ItemBase extends InventoryItem
+{
+    override void OnMovedInsideCargo(EntityAI container)
+    {
+        super.OnMovedInsideCargo(container);
+        if(GetGame().IsServer())
+		{
+           if(container.GetType() == "Heavenly_Furnace")
+           {
+			   if(GetBarrelRepairMeruConfig().BlackList.Find(this.GetType()) == -1)
+			   {
+                  SetHealthMax("", "");
+			   }
+           }
+		}
+    }
+};
+
+modded class ItemBase extends InventoryItem
+{
+    override void OnMovedInsideCargo(EntityAI container)
+    {
+        super.OnMovedInsideCargo(container);
+        if(GetGame().IsServer())
+		{
+           if(container.GetType() == "Heavenly_case")
+           {
+			   if(GetBarrelRepairMeruConfig().BlackList.Find(this.GetType()) == -1)
+			   {
+                  SetHealthMax("", "");
+			   }
+           }
+		}
+    }
+};
+
+modded class MagazineStorage
+{
+    override void OnMovedInsideCargo(EntityAI container)
+    {
+        super.OnMovedInsideCargo(container);
+           if (container.IsInherited(Heavenly_case_Ammo))
+           {
+               ServerSetAmmoCount( GetAmmoMax() );
+           }
+    }
+};
+
+modded class MagazineStorage
+{
+    override void OnMovedInsideCargo(EntityAI container)
+    {
+        super.OnMovedInsideCargo(container);
+           if (container.IsInherited(Heavenly_case))
+           {
+               ServerSetAmmoCount( GetAmmoMax() );
+           }
+		
+    }
+};
+
+modded class MagazineStorage
+{
+    override void OnMovedInsideCargo(EntityAI container)
+    {
+        super.OnMovedInsideCargo(container);
+           if (container.IsInherited(Heavenly_Labs))
+           {
+               ServerSetAmmoCount( GetAmmoMax() );
+           }
+    }
+};
+
+modded class ItemBase extends InventoryItem
+{
+    override void OnMovedInsideCargo(EntityAI container)
+    {
+        super.OnMovedInsideCargo(container);
+        if(GetGame().IsServer())
+		{
+           if(container.GetType() == "Heavenly_Labs")
+           {
+			   if(GetBarrelRepairMeruConfig().BlackList.Find(this.GetType()) == -1)
+			   {
+                  SetHealthMax("", "");
+			   }
+           }
+		}
+    }
+};

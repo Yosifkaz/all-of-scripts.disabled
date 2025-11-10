@@ -1,0 +1,11 @@
+class MWP6_AR_1_Base : RifleBoltFree_Base
+{
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new FamasRecoil(this);
+	}
+};
+class MWP6_AR_1_1 : MWP6_AR_1_Base{};
+class MWP6_AR_1_2 : MWP6_AR_1_Base{};
+class MWP6_AR_1_3 : MWP6_AR_1_Base{};
+

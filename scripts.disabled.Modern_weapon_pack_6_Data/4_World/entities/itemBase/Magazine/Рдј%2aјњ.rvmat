@@ -1,0 +1,10 @@
+class Ammo_mwp6AR1: Ammunition_Base {};
+class Ammo_mwp6AR2: Ammunition_Base {};
+class Ammo_mwp6pistol: Ammunition_Base {};
+class Ammo_mwp6HMG: Ammunition_Base {};
+class Ammo_mwp6SMG: Ammunition_Base {};
+class Ammo_mwp6SR: Ammunition_Base {};
+//class Ammo_mwp6Rocket: Ammunition_Base {};
+
+
+

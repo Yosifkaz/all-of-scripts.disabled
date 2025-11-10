@@ -1,0 +1,100 @@
+class Mwp5_FT_Sniper_rifle_Base : RifleBoltLock_Base
+{
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new SvdRecoil(this);
+	}
+			
+	//Debug menu Spawn Ground Special
+	override void OnDebugSpawn()
+	{
+		GameInventory inventory = GetInventory();
+		
+		SpawnAttachedMagazine("Mwp5_FT_sniper_rifle_1_Magazine");
+	}
+	Particle m_CountParticle;
+	vector m_ParticleLocalPos = Vector(0, 0, 0);
+	
+	override void OnFire(int muzzle_index)
+	{
+		super.OnFire(muzzle_index);
+
+        if(!IsJammed())  //если оружие не заклинило
+		{
+             int nMuzzles = GetMuzzleCount();
+		     for (int i = 0; i < nMuzzles; ++i)
+		     {
+		     	Magazine mag = GetMagazine(i);
+		    	if(mag)
+			    {	
+	 	    	int count = mag.GetAmmoCount(); // если есть магазин, то считает количество патронов (в т.ч. в стволе)
+	    		UpdateParticless(count);
+	    		}
+		    	else
+		    	{ 
+			   UpdateParticless(301);  //если магазина нет, то выводит надпись с партикля. нужно правильно указать номер партикля относительно стартового партикля
+		    	}			   
+		     }
+		}
+		else
+		{
+		UpdateParticless(302);	//если оружие заклинило, то выводит надпись с партикля. нужно правильно указать номер партикля относительно стартового партикля
+		}
+        
+	}
+    void CheckAmmoCount()  //проерка количества патронов при заклинивании, разрядке оружия, вставлении и вытаскивании магазина
+    {
+		if(!IsJammed())   // если не заклинило
+		{
+	          int nMuzzles = GetMuzzleCount();
+		      for (int i = 0; i < nMuzzles; ++i)
+		      {
+			       Magazine mag = GetMagazine(i);	
+			       if(mag)                         // если есть магазин, то считает количество патронов
+			       {	   
+			           if (IsChamberFull(i))        //используется для корректировки погрешности в 1 патрон при наличии одного патрона в стволе при смене магазина
+			           {
+			           int count = mag.GetAmmoCount() + 1;
+			           UpdateParticless(count);
+			           }
+                       else                         //если в стволе нет патронов, то считает количество в обойме
+			           {               
+			           int countt = mag.GetAmmoCount();
+			           UpdateParticless(countt);
+                       }	
+			       }
+                   else	              //если магазина нет, то выводит надпись с партикля. нужно правильно указать номер партикля относительно стартового партикля   
+			       {
+                   UpdateParticless(301);
+			       }				  
+	          }
+		}
+        else   //если оружие заклинило, то выводит надпись с партикля. нужно правильно указать номер партикля относительно стартового партикля
+		{
+		UpdateParticless(302);	
+		}			
+	}
+	
+	void UpdateParticless(int count)    //обновляем партикл, согласно count, которое задаётся в других функциях
+    {
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+           if ( m_CountParticle )
+		   {			
+		   m_CountParticle.Stop();
+		   }
+		int COUNTS_PARTICLE = ParticleList.ammo_0 + count;    //расчитываем номер партикля от заданного нами нулевого партикля
+		m_CountParticle = ParticleManager.GetInstance().PlayOnObject(COUNTS_PARTICLE, this, m_ParticleLocalPos);
+		}	
+    }
+	
+	override void EEDelete(EntityAI parent)  //удаляем партикл вместе с удалением оружия
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_CountParticle )
+				m_CountParticle.Stop();
+		}
+	} 
+};
+class Mwp5_FT_Sniper_rifle_1 : Mwp5_FT_Sniper_rifle_Base {};

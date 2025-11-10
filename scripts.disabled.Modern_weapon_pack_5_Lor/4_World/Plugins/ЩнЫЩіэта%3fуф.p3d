@@ -1,0 +1,12 @@
+modded class PluginManager
+{
+	override void Init()
+	{
+		if (GetGame().IsClient())
+		{
+			RegisterPlugin("PluginOpenBookHud", true, false);
+		}
+
+		super.Init();
+	}
+}

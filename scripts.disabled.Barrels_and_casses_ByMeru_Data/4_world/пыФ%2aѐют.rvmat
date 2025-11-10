@@ -1,0 +1,52 @@
+static ref BarrelRepairMeruConfig g_BarrelRepairMeruConfig = new BarrelRepairMeruConfig();
+static ref BarrelRepairMeruConfig GetBarrelRepairMeruConfig()
+{
+    if(!g_BarrelRepairMeruConfig) g_BarrelRepairMeruConfig = new BarrelRepairMeruConfig();
+    return g_BarrelRepairMeruConfig;
+}
+
+class BarrelRepairMeruConfig
+{
+    const static string cfgPathWay = "$profile:byMeru/BarrelRepairMeru.json";
+	const static string dirPathName = "$profile:\\byMeru";	
+
+	ref array<string> BlackList;
+	
+    void BarrelRepairMeruConfig()
+    {
+		if(GetGame().IsServer())
+		{
+		  Print("[BarrelRepairMeruConfig] config found, loading...");
+          LoadBarrelRepairMeruCFG();
+		}
+    }    
+
+    private void LoadBarrelRepairMeruCFG()
+    {
+        if (FileExist(cfgPathWay))
+		{
+			JsonFileLoader<BarrelRepairMeruConfig>.JsonLoadFile(cfgPathWay, this);
+		}
+        else
+		{
+			CreateBarrelRepairMeruConfig();
+		}
+    }
+	
+    private void SaveBarrelRepairMeruCFG()
+    {
+        JsonFileLoader<BarrelRepairMeruConfig>.JsonSaveFile( cfgPathWay, this );
+    }
+
+    private void CreateBarrelRepairMeruConfig()
+    {
+        if (!FileExist(dirPathName))
+        {
+            Print("[BarrelRepairMeruConfig] '" + dirPathName + "' does not exist, creating...");
+            MakeDirectory(dirPathName);
+        }
+		BlackList = {"evg_keycards_NWAF02", "evg_keycards_NWAF01"};
+        SaveBarrelRepairMeruCFG();
+	}	
+};
+

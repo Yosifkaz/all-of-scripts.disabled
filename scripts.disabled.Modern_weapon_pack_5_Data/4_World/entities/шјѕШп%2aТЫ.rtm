@@ -1,0 +1,15 @@
+class Ammo_mwp5_89915: Ammunition_Base {};
+class Ammo_mwp5_3012: Ammunition_Base {};
+class Ammo_mwp5_22gal: Ammunition_Base {};
+class Ammo_mwp5_5520: Ammunition_Base {};
+class Ammo_mwp5_9530: Ammunition_Base {};
+//class Ammo_mwp5_550: Ammunition_Base {};
+///////////
+class Ammo_mwp5_FT_mashinegun: Ammunition_Base {};
+class Ammo_mwp5_FT_revolver: Ammunition_Base {};
+class Ammo_mwp5_FT_rifle: Ammunition_Base {};
+class Ammo_mwp5_FT_shotgun: Ammunition_Base {};
+class Ammo_mwp5_FT_sniper_rifle: Ammunition_Base {};
+class Ammo_mwp5_Elite: Ammunition_Base {};
+
+

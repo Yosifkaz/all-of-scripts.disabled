@@ -1,0 +1,228 @@
+class MWP6_Heavy_Mashine_Gun_4 extends FAL_Base
+{
+    private const int FRAMES_COUNT = 24;
+    private const int FPS = 24;
+    private const int FRAME_TIME = 24;
+
+    private ref array<string> frameImagesPath;
+    private int currentFrameIndex;
+
+    void MWP6_Heavy_Mashine_Gun_4()
+    {
+        if (!GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(CustomInit, 100, false);
+    }
+
+    void ~MWP6_Heavy_Mashine_Gun_4()
+    {
+        if (GetGame() && !GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(UpdateFrame);
+    }
+
+    void CustomInit()
+    {
+        frameImagesPath = {};
+
+        for (int i = 1; i < FRAMES_COUNT + 1; i++)
+            frameImagesPath.Insert(string.Format("Modern_weapon_pack_6_Data\\data\\pulemet\\lavapul%1.paa", i));
+
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(UpdateFrame, FRAME_TIME, true);
+    }
+
+    void UpdateFrame()
+    {
+        currentFrameIndex = ++currentFrameIndex % FRAMES_COUNT;
+        SetObjectTexture(0, frameImagesPath[currentFrameIndex]);
+    }
+};
+
+class MWP6_AR_1_4 extends Famas_Base
+{
+    private const int FRAMES_COUNT = 45;
+    private const int FPS = 27;
+    private const int FRAME_TIME = 24;
+
+    private ref array<string> frameImagesPath;
+    private int currentFrameIndex;
+
+    void MWP6_AR_1_4()
+    {
+        if (!GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(CustomInit, 100, false);
+    }
+
+    void ~MWP6_AR_1_4()
+    {
+        if (GetGame() && !GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(UpdateFrame);
+    }
+
+    void CustomInit()
+    {
+        frameImagesPath = {};
+
+        for (int i = 1; i < FRAMES_COUNT + 1; i++)
+            frameImagesPath.Insert(string.Format("Modern_weapon_pack_6_Data\\data\\avtomat1\\avtomatnight%1.paa", i));
+
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(UpdateFrame, FRAME_TIME, true);
+    }
+
+    void UpdateFrame()
+    {
+        currentFrameIndex = ++currentFrameIndex % FRAMES_COUNT;
+        SetObjectTexture(0, frameImagesPath[currentFrameIndex]);
+    }
+};
+
+
+class MWP6_AR_2_4 extends FAL_Base
+{
+    private const int FRAMES_COUNT = 20;
+    private const int FPS = 27;
+    private const int FRAME_TIME = 24;
+
+    private ref array<string> frameImagesPath;
+    private int currentFrameIndex;
+
+    void MWP6_AR_2_4()
+    {
+        if (!GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(CustomInit, 100, false);
+    }
+
+    void ~MWP6_AR_2_4()
+    {
+        if (GetGame() && !GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(UpdateFrame);
+    }
+
+    void CustomInit()
+    {
+        frameImagesPath = {};
+
+        for (int i = 1; i < FRAMES_COUNT + 1; i++)
+            frameImagesPath.Insert(string.Format("Modern_weapon_pack_6_Data\\data\\avtomat2\\avtomatneon%1.paa", i));
+
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(UpdateFrame, FRAME_TIME, true);
+    }
+
+    void UpdateFrame()
+    {
+        currentFrameIndex = ++currentFrameIndex % FRAMES_COUNT;
+        SetObjectTexture(0, frameImagesPath[currentFrameIndex]);
+    }
+};
+
+class MWP6_Pistol_4 extends FNX45_Base
+{
+    private const int FRAMES_COUNT = 30;
+    private const int FPS = 27;
+    private const int FRAME_TIME = 24;
+
+    private ref array<string> frameImagesPath;
+    private int currentFrameIndex;
+
+    void MWP6_Pistol_4()
+    {
+        if (!GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(CustomInit, 100, false);
+    }
+
+    void ~MWP6_Pistol_4()
+    {
+        if (GetGame() && !GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(UpdateFrame);
+    }
+
+    void CustomInit()
+    {
+        frameImagesPath = {};
+
+        for (int i = 1; i < FRAMES_COUNT + 1; i++)
+            frameImagesPath.Insert(string.Format("Modern_weapon_pack_6_Data\\data\\pistol\\pistolspace%1.paa", i));
+
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(UpdateFrame, FRAME_TIME, true);
+    }
+
+    void UpdateFrame()
+    {
+        currentFrameIndex = ++currentFrameIndex % FRAMES_COUNT;
+        SetObjectTexture(0, frameImagesPath[currentFrameIndex]);
+    }
+};
+
+class MWP6_Rocket_Launcher_4 extends FNX45_Base
+{
+    private const int FRAMES_COUNT = 24;
+    private const int FPS = 27;
+    private const int FRAME_TIME = 24;
+
+    private ref array<string> frameImagesPath;
+    private int currentFrameIndex;
+
+    void MWP6_Rocket_Launcher_4()
+    {
+        if (!GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(CustomInit, 100, false);
+    }
+
+    void ~MWP6_Rocket_Launcher_4()
+    {
+        if (GetGame() && !GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(UpdateFrame);
+    }
+
+    void CustomInit()
+    {
+        frameImagesPath = {};
+
+        for (int i = 1; i < FRAMES_COUNT + 1; i++)
+            frameImagesPath.Insert(string.Format("Modern_weapon_pack_6_Data\\data\\bazyka\\bazykazoloto%1.paa", i));
+
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(UpdateFrame, FRAME_TIME, true);
+    }
+
+    void UpdateFrame()
+    {
+        currentFrameIndex = ++currentFrameIndex % FRAMES_COUNT;
+        SetObjectTexture(0, frameImagesPath[currentFrameIndex]);
+    }
+};
+
+class MWP6_SMG_4 extends CZ61_Base
+{
+    private const int FRAMES_COUNT = 32;
+    private const int FPS = 27;
+    private const int FRAME_TIME = 24;
+
+    private ref array<string> frameImagesPath;
+    private int currentFrameIndex;
+
+    void MWP6_SMG_4()
+    {
+        if (!GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(CustomInit, 100, false);
+    }
+
+    void ~MWP6_SMG_4()
+    {
+        if (GetGame() && !GetGame().IsDedicatedServer())
+            GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).Remove(UpdateFrame);
+    }
+
+    void CustomInit()
+    {
+        frameImagesPath = {};
+
+        for (int i = 1; i < FRAMES_COUNT + 1; i++)
+            frameImagesPath.Insert(string.Format("Modern_weapon_pack_6_Data\\data\\pp\\ppspiral%1.paa", i));
+
+        GetGame().GetCallQueue(CALL_CATEGORY_GAMEPLAY).CallLater(UpdateFrame, FRAME_TIME, true);
+    }
+
+    void UpdateFrame()
+    {
+        currentFrameIndex = ++currentFrameIndex % FRAMES_COUNT;
+        SetObjectTexture(0, frameImagesPath[currentFrameIndex]);
+    }
+};

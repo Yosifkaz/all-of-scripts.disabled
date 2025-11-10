@@ -1,0 +1,192 @@
+const int CHANGEWEAPONS = 79498456;
+
+class Mwp5_BA_Sword_Swap extends Sword
+{	
+	override bool CanDisplayAttachmentSlot( string slot_name )
+	{
+		return false;
+	}
+
+	override bool CanDisplayAttachmentSlot( int slot_id )
+	{
+		return false;
+	}
+}
+
+modded class PlayerBase
+{	
+    bool m_CanChangeWeapon = true;
+	
+	bool m_CanSwapSword;
+	float SwapCDTimer;
+	void PlayerBase()
+	{
+		RegisterNetSyncVariableBool("m_CanSwapSword");
+        RegisterNetSyncVariableFloat("SwapCDTimer");				
+	}
+	
+	override void OnRPC(PlayerIdentity sender, int rpc_type, ParamsReadContext ctx)
+	{
+		super.OnRPC(sender, rpc_type, ctx);
+		switch(rpc_type)
+		{			
+			case CHANGEWEAPONS:
+			if(GetGame().IsServer())
+			{	
+                 ref Param4<float, bool, string, int> m_changedta = new Param4<float, bool, string, int>(0, false, "", 0); 
+			     ctx.Read(m_changedta);		
+				 ChangeWeapon(m_changedta.param1, m_changedta.param2, m_changedta.param3, m_changedta.param4);
+			}
+			break;
+		}
+	}
+	
+	bool CanChangeWeapon()
+	{
+		if(!m_CanSwapSword)
+		{
+			return false;
+		}	
+		
+		ItemBase itmhnds = GetItemInHands();
+		if(itmhnds)
+		{
+			if((itmhnds.GetType() == "Mwp5_Elite_Mashine_Gun") || (itmhnds.GetType() == "Mwp5_BA_Sword_Swap"))
+			{
+				return m_CanChangeWeapon && !IsSwimming() && !IsClimbingLadder() && !IsInVehicle() && !AnimCommandCheck(HumanMoveCommandID.CommandSwim | HumanMoveCommandID.CommandLadder | HumanMoveCommandID.CommandVehicle);					
+			}			
+		}
+		return false;		
+	}	
+		
+    void ChangeWeaponClient()
+    {
+		float ammoDamage = 0;
+	    string ammoTypeName = "";
+	    bool ischbmr = false;
+		int firetype = 0;
+		Weapon_Base itmhnds = Weapon_Base.Cast(GetItemInHands());
+		if(itmhnds)
+		{
+			if(itmhnds.IsChamberFull(0) && !itmhnds.IsChamberFiredOut(0))
+			{				
+                ischbmr = true;
+				firetype = itmhnds.GetCurrentMode(0);
+				itmhnds.GetCartridgeInfo(0, ammoDamage, ammoTypeName);	
+			}
+		}
+		GetGame().RPCSingleParam(this, CHANGEWEAPONS, new Param4<float, bool, string, int>(ammoDamage, ischbmr, ammoTypeName, firetype), true, this.GetIdentity());	  
+	    m_CanChangeWeapon = false;
+	    GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(ChangeWeaponCoolDown, SwapCDTimer*1000, false);
+    }
+
+    void ChangeWeaponCoolDown()
+	{
+		m_CanChangeWeapon = true;
+	}
+
+    void ChangeWeapon(float aamodmg, bool needchrge, string ammmmoname, int mmode) 
+	{
+	}
+}
+
+modded class WeaponFSM
+{
+	bool RepaireFckRepair(Weapon_Base wpns)
+	{
+		WeaponStableState state = WeaponStableState.Cast(m_State);
+		WeaponStableState repairedState = ValidateAndRepairStateFinder(true, new WeaponEventAttachMagazine, new WeaponEventDetachMagazine, state);
+		if (repairedState)
+		{
+			Terminate();
+			m_State = repairedState;
+			Start(null, true);
+			state = repairedState;
+			wpns.SyncSelectionState(state.HasBullet(), state.HasMagazine());
+			repairedState.SyncAnimState();
+			return true;
+		}
+		else
+		{
+			if (m_SynchronizeAttempts < MAX_SYNCHRONIZE_ATTEMPTS)
+			{
+				int currentTime = g_Game.GetTime();
+				int timeDiff = currentTime - m_LastSynchronizeTime;
+				
+				if (timeDiff > MIN_SYNCHRONIZE_INTERVAL)
+				{
+					if (timeDiff > RESET_SYNCHRONIZE_THRESHOLD)
+						m_SynchronizeAttempts = 0;
+					
+					if (g_Game.IsServer())
+						wpns.RandomizeFSMState();
+					
+					wpns.Synchronize();
+						
+					++m_SynchronizeAttempts;
+					m_LastSynchronizeTime = currentTime;
+				}
+			}
+		}
+		return false;
+	}
+}
+
+const int MAKEREPAIRCLIENT = 79498457;
+const int MAKEREADDBULLET = 79498458;
+const int MAKEEFFECTSWAP = 79498459;
+
+
+modded class ItemBase
+{
+	override void OnRPC(PlayerIdentity sender, int rpc_type, ParamsReadContext ctx)
+	{
+		super.OnRPC(sender, rpc_type, ctx);		
+		switch(rpc_type)
+		{	
+			case MAKEEFFECTSWAP:			
+			if(GetGame().IsClient())
+			{
+				//Particle.PlayOnObject(ParticleList.EXPLOSION_LANDMINE, this);	
+				EffectSound m_swaap = SEffectManager.PlaySoundOnObject("mwp5_SWORD_swap_SoundSet", this);
+				m_swaap.SetSoundAutodestroy(true);
+			}
+			break;
+		}
+	}	
+}
+
+modded class Weapon_Base
+{
+	override void OnRPC(PlayerIdentity sender, int rpc_type, ParamsReadContext ctx)
+	{
+		super.OnRPC(sender, rpc_type, ctx);		
+		switch(rpc_type)
+		{	
+			case MAKEREPAIRCLIENT:			
+			if(GetGame().IsClient())
+			{
+				RepaireFck();
+			}
+			break;
+			case MAKEREADDBULLET:			
+			if(GetGame().IsClient())
+			{
+				ref Param3<float, string, int> m_changedta = new Param3<float, string, int>(0, "", 0); 
+			    ctx.Read(m_changedta);
+                PushCartridgeToChamber(0, m_changedta.param1, m_changedta.param2);
+                SetCurrentMode(0, m_changedta.param3);				
+			}
+			break;
+		}
+	}
+	
+	void RepaireFck()
+	{		 
+		 m_fsm.RepaireFckRepair(this);
+		 if(GetGame().IsServer())
+		 {
+			  GetGame().RPCSingleParam(this, MAKEREPAIRCLIENT, NULL, true, NULL);					 
+		 }
+	}	
+}

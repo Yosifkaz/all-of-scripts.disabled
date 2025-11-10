@@ -1,0 +1,10 @@
+modded class ParticleList
+{
+	static const int redlighting = RegisterParticle( "Mechodinodata/particles/" , "redlighting");
+	static const int fontanoglnia = RegisterParticle( "Mechodinodata/particles/" , "fontanoglnia");
+	static const int redvnizbrizgi = RegisterParticle( "Mechodinodata/particles/" , "redvnizbrizgi");
+	static const int gravopolia = RegisterParticle( "Mechodinodata/particles/" , "gravopolia"); // Dragon
+	static const int poliaiada = RegisterParticle( "Mechodinodata/particles/" , "poliaiada");
+	static const int redsphere = RegisterParticle( "Mechodinodata/particles/" , "redsphere");
+	static const int flamenazad = RegisterParticle( "Mechodinodata/particles/" , "flamenazad");
+}

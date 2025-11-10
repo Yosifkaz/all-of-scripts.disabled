@@ -1,0 +1,67 @@
+modded class Weapon_Base extends Weapon  // можно оставить в Weapon_Base эти функции пустыми, но заоверрайдить их в конкретном классе
+{	
+	void StartParticle()   
+    {		
+    }
+	
+	void StopParticle()   
+    {	
+    }
+		
+}
+
+modded class PlayerBase
+{	
+    private bool m_CanFire;
+    void PlayerBase()
+	{
+		RegisterNetSyncVariableBool("m_CanFire");		
+	}      
+	  
+	 bool IsCanMakeWeaponFire()
+	 {
+        return m_CanFire;
+	 }	
+
+
+	override void EEItemIntoHands(EntityAI item)
+	{
+		super.EEItemIntoHands(item);
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{  
+			Weapon_Base wepns;
+			if (Class.CastTo(wepns, item))
+			{
+				GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(wepns.StartParticle,100,false);
+			}
+		}
+	}	
+	
+	override void EEItemOutOfHands(EntityAI item)
+	{
+		super.EEItemOutOfHands(item);
+		Weapon_Base wepns;
+		if (Class.CastTo(wepns, item))
+		{
+			GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(wepns.StopParticle,100,false);
+		}
+	}
+
+
+}
+
+modded class WeaponManager
+{		
+	override bool CanFire(Weapon_Base wpn)
+	{
+		
+		if( m_player.GetHumanInventory().GetEntityInHands() != wpn )
+			return false;
+		
+		if( m_player.IsLiftWeapon() || !m_player.IsRaised() || wpn.IsDamageDestroyed() || m_player.GetDayZPlayerInventory().IsProcessing() || !m_player.IsWeaponRaiseCompleted() || m_player.IsFighting() || !m_player.IsCanMakeWeaponFire() ) 
+			return false;			
+
+		return true;
+		
+	}
+}

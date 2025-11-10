@@ -1,0 +1,423 @@
+class Mechodino2_1 extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+
+    void Mechodino2_1()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.redlighting, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};
+
+class Mechodino2_2 extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+   
+    void Mechodino2_2()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.fontanoglnia, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};
+
+class Mechodino2_3 extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+    
+    void Mechodino2_3()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.redvnizbrizgi, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};
+
+
+class Mechodino2_4 extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+    
+    void Mechodino2_4()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.poliaiada, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};
+
+
+class Mechodino2_5 extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+    
+    void Mechodino2_5()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.redsphere, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};
+
+
+class Mechodino2_6 extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+     
+    void Mechodino2_6()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.flamenazad, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};
+
+
+class MechoDragon_Exclusive extends AnimalBase
+{	
+    protected float m_Scale = 2.0;
+   
+    void MechoDragon_Exclusive()
+    {
+        SetEventMask(EntityEvent.POSTFRAME);
+        RegisterNetSyncVariableFloat("m_Scale");
+	// wen he come into the world he have effect	
+	if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if( IsAlive() )
+			{
+				// I was gonna use more particles but it tanks performance too much
+				m_ParticleEfx = Particle.PlayOnObject(ParticleList.gravopolia, this, Vector(0, 0, 0));
+			}
+		}
+    }
+
+    override void EOnFrame(IEntity other, float timeSlice) // | EntityEvent.FRAME
+    {
+        vector rotation = GetYawPitchRoll();
+        SetYawPitchRoll(Vector(rotation[0], 0, 0));
+    }
+        
+    override void EOnPostFrame(IEntity other, int extra) // | EntityEvent.POSTFRAME
+    {
+        vector mat[4];
+        GetTransform(mat);
+
+        mat[0] = mat[0].Normalized() * m_Scale;
+        mat[1] = mat[1].Normalized() * m_Scale;
+        mat[2] = mat[2].Normalized() * m_Scale;
+
+        SetTransform(mat);
+    }
+	
+	Particle m_ParticleEfx;
+
+	//wen he dissapear to the abyss he havent effect
+	override void EEDelete(EntityAI parent)
+	{
+		if ( !GetGame().IsMultiplayer() || GetGame().IsClient() )
+		{
+			if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+		}
+	}
+
+	// wen he die he havent effect
+	override void EEHitBy(TotalDamageResult damageResult, int damageType, EntityAI source, int component, string dmgZone, string ammo, vector modelPos, float speedCoef)
+	{
+		if( !IsAlive() )
+			{
+				if ( m_ParticleEfx )
+				m_ParticleEfx.Stop();
+			}
+	}
+};

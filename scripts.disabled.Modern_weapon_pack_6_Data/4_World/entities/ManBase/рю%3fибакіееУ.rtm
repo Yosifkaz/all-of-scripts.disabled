@@ -1,0 +1,15 @@
+modded class JMAnimRegister
+{
+	override void RegisterOneHanded(DayZPlayerType pType, DayzPlayerItemBehaviorCfg pBehavior)
+	{
+		//! AMMO
+		pType.AddItemInHandsProfileIK("Ammo_mwp6AR1", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp6AR2", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp6pistol", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp6HMG", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp6Rocket", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp6SMG", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		pType.AddItemInHandsProfileIK("Ammo_mwp6SR", "dz/anims/workspaces/player/player_main/player_main_1h.asi", pBehavior, "dz/anims/anm/player/ik/ammunition/12ga_00buck.anm");
+		super.RegisterOneHanded(pType, pBehavior);
+	}
+}

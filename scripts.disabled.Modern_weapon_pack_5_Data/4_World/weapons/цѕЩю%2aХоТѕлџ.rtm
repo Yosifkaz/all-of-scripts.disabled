@@ -1,0 +1,26 @@
+class mwp5_FT_shotgun_1_Base : Mp133Shotgun_Base
+{	
+	void Mwp5_FT_Shotgun_1 ()
+	{
+	}
+	
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new Mp133Recoil(this);
+	}
+	
+	override bool CanChamberBullet (int muzzleIndex, Magazine mag)
+	{
+		return CanChamberFromMag(muzzleIndex, mag) && !IsInternalMagazineFull(muzzleIndex);
+	}
+	
+	override void SetActions()
+	{
+		super.SetActions();
+		AddAction(FirearmActionLoadMultiBullet);
+
+		RemoveAction(FirearmActionLoadBulletQuick); // Easy reload
+		AddAction(FirearmActionLoadMultiBulletQuick); // Easy reload
+	}
+};
+class Mwp5_FT_Shotgun_1 : mwp5_FT_shotgun_1_Base {};

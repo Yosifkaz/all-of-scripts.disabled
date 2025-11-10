@@ -1,0 +1,103 @@
+// черная кузня
+class Mwp5_BA_Rifle_1_Magazine: MagazineStorage {};
+class Mwp5_BA_Sniper_Rifle_1_Magazine: MagazineStorage {};
+class Mwp5_BA_Revolver_1_Magazine: MagazineStorage {};
+class Mwp5_BA_Mashinegun_1_Magazine: MagazineStorage {};
+class Mwp5_BA_Sniper_Rifle_2_Magazine: MagazineStorage {};
+class Mwp5_BA_GrenadeLauncher_1_Magazine: MagazineStorage {};
+class Mwp5_BA_Rifle_2_Magazine: MagazineStorage {};
+class Mwp5_BA_Shotgun_2_Magazine: MagazineStorage {};
+class Mwp5_Elite_Magazine: MagazineStorage {};
+// Затерянные технологии
+class Mwp5_FT_Mashinegun_1_Magazine: MagazineStorage 
+{
+	override void OnWasAttached(EntityAI parent, int slot_id)
+	{
+		super.OnWasAttached(parent, slot_id);  
+		FT_mashinegun_1_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false);	//запускаем проверку количества патронов при вынимании магазина	
+		}
+	}	
+
+    override void OnWasDetached(EntityAI parent, int slot_id)
+	{
+		super.OnWasDetached(parent, slot_id);
+		
+		FT_mashinegun_1_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false); //запускаем проверку количества патронов при вставливании магазина
+		}
+	}
+};
+class Mwp5_FT_revolver_1_Magazine: MagazineStorage 
+{
+	override void OnWasAttached(EntityAI parent, int slot_id)
+	{
+		super.OnWasAttached(parent, slot_id);  
+		FT_Revolver_1_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false);	//запускаем проверку количества патронов при вынимании магазина	
+		}
+	}	
+
+    override void OnWasDetached(EntityAI parent, int slot_id)
+	{
+		super.OnWasDetached(parent, slot_id);
+		
+		FT_Revolver_1_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false); //запускаем проверку количества патронов при вставливании магазина
+		}
+	}
+};
+class Mwp5_FT_rifle_1_Magazine: MagazineStorage 
+{
+	override void OnWasAttached(EntityAI parent, int slot_id)
+	{
+		super.OnWasAttached(parent, slot_id);  
+		Mwp5_FT_rifle_1_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false);	//запускаем проверку количества патронов при вынимании магазина	
+		}
+	}	
+
+    override void OnWasDetached(EntityAI parent, int slot_id)
+	{
+		super.OnWasDetached(parent, slot_id);
+		
+		Mwp5_FT_rifle_1_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false); //запускаем проверку количества патронов при вставливании магазина
+		}
+	}
+};
+class Mwp5_FT_sniper_rifle_1_Magazine: MagazineStorage 
+{
+	override void OnWasAttached(EntityAI parent, int slot_id)
+	{
+		super.OnWasAttached(parent, slot_id);  
+		Mwp5_FT_Sniper_rifle_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false);	//запускаем проверку количества патронов при вынимании магазина	
+		}
+	}	
+
+    override void OnWasDetached(EntityAI parent, int slot_id)
+	{
+		super.OnWasDetached(parent, slot_id);
+		
+		Mwp5_FT_Sniper_rifle_Base MWP5_weapons;       //заменить Colt1911_Base на свой класснейм (конечный или базовый)
+		if(CastTo(MWP5_weapons, parent))
+		{
+		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(MWP5_weapons.CheckAmmoCount,100,false); //запускаем проверку количества патронов при вставливании магазина
+		}
+	}
+};

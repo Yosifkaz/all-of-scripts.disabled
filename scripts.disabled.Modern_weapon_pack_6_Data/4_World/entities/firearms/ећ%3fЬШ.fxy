@@ -1,0 +1,11 @@
+class MWP6_AR_2_Base : RifleBoltLock_Base
+{
+	override RecoilBase SpawnRecoilObject()
+	{
+		return new FALRecoil(this);
+	}
+};
+
+class MWP6_AR_2_1 : MWP6_AR_2_Base{};
+class MWP6_AR_2_2 : MWP6_AR_2_Base{};
+class MWP6_AR_2_3 : MWP6_AR_2_Base{};
